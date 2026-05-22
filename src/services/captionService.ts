@@ -13,26 +13,20 @@ export class ServiceError extends Error {
 }
 
 function getApiKey(): string {
-  const key = process.env.OPENROUTER_API_KEY;
+  const key = process.env.OPENAI_API_KEY;
   if (!key) {
     throw new Error(
-      "[openrouter] OPENROUTER_API_KEY is not set — add it to your .env file"
+      "[caption] OPENAI_API_KEY is not set — add it to your .env file"
     );
   }
   return key;
 }
 
 const client = new OpenAI({
-  baseURL: "https://openrouter.ai/api/v1",
   apiKey: getApiKey(),
-  defaultHeaders: {
-    "HTTP-Referer": "https://captionit.app",
-    "X-Title": "Caption It",
-  },
 });
 
-const MODEL_ID =
-  process.env.MODEL_ID ?? "meta-llama/llama-3.2-90b-vision-instruct";
+const MODEL_ID = process.env.MODEL_ID ?? "gpt-4o-mini";
 
 const TIMEOUT_MS = 30_000;
 
@@ -47,9 +41,8 @@ async function callModel(
   photo: string,
   userPrompt: string
 ): Promise<unknown> {
-  // Log image size without logging any image data
   const sizeKb = Math.round((photo.length * 3) / 4 / 1024);
-  console.log("[openrouter] model=%s image=%dkb", MODEL_ID, sizeKb);
+  console.log("[caption] model=%s image=%dkb", MODEL_ID, sizeKb);
 
   let rawText: string;
 
@@ -65,7 +58,10 @@ async function callModel(
             content: [
               {
                 type: "image_url",
-                image_url: { url: `data:image/jpeg;base64,${photo}` },
+                image_url: {
+                  url: `data:image/jpeg;base64,${photo}`,
+                  detail: "low",
+                },
               },
               { type: "text", text: userPrompt },
             ],
@@ -78,27 +74,25 @@ async function callModel(
     rawText = response.choices[0]?.message?.content ?? "";
   } catch (err) {
     if (err instanceof Error && err.name === "AbortError") {
-      console.error("[openrouter] Timed out after %dms", TIMEOUT_MS);
+      console.error("[caption] Timed out after %dms", TIMEOUT_MS);
       throw new ServiceError(504, "Caption generation timed out; please try again");
     }
     console.error(
-      "[openrouter] API error:",
+      "[caption] API error:",
       err instanceof Error ? err.message : String(err)
     );
     throw new ServiceError(502, "Caption generation temporarily unavailable");
   }
 
-  // First parse attempt
   try {
     return JSON.parse(rawText);
   } catch {
-    // Model occasionally wraps response in markdown fences — strip and retry
     const cleaned = stripMarkdownFences(rawText);
     try {
       return JSON.parse(cleaned);
     } catch {
       console.error(
-        "[openrouter] Unparseable response (first 200 chars): %s",
+        "[caption] Unparseable response (first 200 chars): %s",
         rawText.slice(0, 200)
       );
       throw new ServiceError(502, "Caption format error; please try again");
@@ -118,7 +112,7 @@ export async function generateCaptions(
     typeof parsed.long !== "string"
   ) {
     console.error(
-      "[openrouter] Missing keys in response: %s",
+      "[caption] Missing keys in response: %s",
       JSON.stringify(parsed).slice(0, 200)
     );
     throw new ServiceError(502, "Caption format error; please try again");
@@ -139,7 +133,7 @@ export async function regenerateCaption(
 
   if (typeof parsed.caption !== "string") {
     console.error(
-      "[openrouter] Missing caption key in response: %s",
+      "[caption] Missing caption key in response: %s",
       JSON.stringify(parsed).slice(0, 200)
     );
     throw new ServiceError(502, "Caption format error; please try again");

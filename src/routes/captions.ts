@@ -15,7 +15,7 @@ import {
   generateCaptions,
   regenerateCaption,
   ServiceError,
-} from "../services/openrouter.js";
+} from "../services/captionService.js";
 
 const router = Router();
 
