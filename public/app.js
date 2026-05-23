@@ -54,8 +54,7 @@ const labels = {
 const MAX_IMAGE_EDGE = 1280;
 const JPEG_QUALITY = 0.78;
 const REQUEST_TIMEOUT_MS = 45_000;
-// After deploying to Render, paste your URL here, e.g. "https://captionit-backend.onrender.com"
-const PRODUCTION_API_BASE = "";
+const PRODUCTION_API_BASE = "https://captionit-backend.onrender.com";
 const DEFAULT_NATIVE_API_BASE = "http://10.0.2.2:3001";
 const USB_REVERSE_API_BASE = "http://localhost:3001";
 let activeApiBase = null;
