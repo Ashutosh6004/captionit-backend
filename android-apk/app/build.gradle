@@ -1,0 +1,56 @@
+plugins {
+    id "com.android.application"
+}
+
+def signingProperties = new Properties()
+def signingPropertiesFile = rootProject.file("signing.properties")
+if (signingPropertiesFile.exists()) {
+    signingPropertiesFile.withInputStream { signingProperties.load(it) }
+}
+
+android {
+    namespace "com.captionit.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.captionit.app"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        localTest {
+            if (signingPropertiesFile.exists()) {
+                storeFile rootProject.file(signingProperties["storeFile"])
+                storePassword signingProperties["storePassword"]
+                keyAlias signingProperties["keyAlias"]
+                keyPassword signingProperties["keyPassword"]
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.localTest
+        }
+        release {
+            signingConfig signingConfigs.localTest
+            minifyEnabled false
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs = ["$buildDir/generated/assets/captionit"]
+        }
+    }
+}
+
+tasks.register("syncWebAssets", Sync) {
+    from "$rootDir/../public"
+    into "$buildDir/generated/assets/captionit"
+}
+
+preBuild.dependsOn("syncWebAssets")

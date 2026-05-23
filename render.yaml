@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: captionit-backend
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MODEL_ID
+        value: gpt-4o-mini
+      - key: OPENAI_API_KEY
+        sync: false

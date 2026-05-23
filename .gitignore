@@ -12,3 +12,11 @@ dist/
 # Editor
 .vscode/
 .idea/
+
+# Android local build/signing files
+android-apk/.gradle/
+android-apk/build/
+android-apk/app/build/
+android-apk/*.jks
+android-apk/*.keystore
+android-apk/signing.properties

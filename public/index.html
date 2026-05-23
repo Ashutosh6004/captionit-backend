@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101014" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Caption It</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="studio screen active" id="studioScreen">
+        <div class="topbar">
+          <div class="brand-block">
+            <div class="brand-row">
+              <span class="brand-mark" aria-hidden="true">CI</span>
+              <p class="eyebrow">Caption It</p>
+            </div>
+            <h1>Make your photos talk.</h1>
+            <p class="personal-line" id="personalLine">Let us make this one sound like you.</p>
+          </div>
+        </div>
+
+        <div class="photo-panel">
+          <label class="dropzone" id="dropzone">
+            <input type="file" accept="image/*" id="photoInput" />
+            <img id="preview" alt="" />
+            <div class="drop-content" id="dropContent">
+              <strong>Drop a photo</strong>
+              <small>or tap to choose one</small>
+            </div>
+          </label>
+          <div class="photo-actions">
+            <button class="ghost-button" id="cameraButton" type="button">Take photo</button>
+            <button class="ghost-button" id="clearButton" type="button">Clear</button>
+          </div>
+        </div>
+
+        <section class="control-panel" aria-label="Caption controls">
+          <div class="segmented" role="tablist" aria-label="Caption mode">
+            <button class="segment active" id="everydayTab" type="button">Everyday</button>
+            <button class="segment" id="occasionTab" type="button">Occasion</button>
+          </div>
+
+          <div class="form-grid active" id="everydayForm">
+            <label>
+              <span>Primary mood</span>
+              <select id="primaryMood">
+                <option>catchy</option>
+                <option>poetic</option>
+                <option>observational</option>
+                <option>dry humor</option>
+                <option>nostalgic</option>
+                <option>defiant</option>
+                <option>philosophical</option>
+                <option>low motivation</option>
+              </select>
+            </label>
+            <label>
+              <span>Flavor twist</span>
+              <select id="modifierMood">
+                <option value="">No twist</option>
+                <option>dry humor</option>
+                <option>melancholy</option>
+                <option>poetic</option>
+                <option>catchy</option>
+                <option>low motivation</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-grid" id="occasionForm">
+            <label>
+              <span>Occasion</span>
+              <input id="occasion" type="text" placeholder="birthday, anniversary, farewell" />
+            </label>
+            <label>
+              <span>For</span>
+              <input id="relationship" type="text" placeholder="best friend, sister, teammate" />
+            </label>
+            <label>
+              <span>Tone</span>
+              <select id="tone">
+                <option>heartfelt</option>
+                <option>funny</option>
+                <option>proud</option>
+                <option>soft</option>
+                <option>chaotic good</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="generate-button" id="generateButton" type="button">
+            <span>Generate captions</span>
+            <b>→</b>
+          </button>
+        </section>
+      </section>
+
+      <section class="results screen" id="resultsScreen" aria-live="polite">
+        <div class="results-head">
+          <button class="back-button" id="backButton" type="button">Back</button>
+          <div>
+            <p class="eyebrow">Caption deck</p>
+            <h2 class="results-title" id="resultsTitle">Made for your photo</h2>
+          </div>
+          <button class="ghost-button" id="copyAllButton" type="button">Copy all</button>
+        </div>
+        <div class="history-bar" id="historyBar">
+          <button class="mini-button" id="prevHistory" type="button">← Previous</button>
+          <span id="historyLabel">No previous captions</span>
+          <button class="mini-button remove-btn" id="removeHistory" type="button">Remove</button>
+        </div>
+        <div class="result-preview">
+          <img id="resultPreview" alt="" />
+          <p id="resultNote">A fresh set of captions, tuned to your vibe.</p>
+        </div>
+        <div class="empty-state" id="emptyState">
+          <span>Pick a photo and choose a vibe.</span>
+          <strong>Your captions will land here.</strong>
+        </div>
+        <div class="caption-grid" id="captionGrid"></div>
+      </section>
+    </main>
+
+    <dialog class="name-dialog" id="nameDialog">
+      <form method="dialog" class="name-card">
+        <span class="brand-mark big" aria-hidden="true">CI</span>
+        <h2>Who are we captioning for?</h2>
+        <p>A tiny name touch makes the app feel less generic.</p>
+        <input id="nameInput" type="text" autocomplete="given-name" placeholder="Your name" />
+        <button class="generate-button" id="saveNameButton" value="default" type="submit">
+          <span>Start captioning</span>
+          <b>→</b>
+        </button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
